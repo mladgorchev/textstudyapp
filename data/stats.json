@@ -1,0 +1,22 @@
+{
+ "pages": 434,
+ "tokens": 106254,
+ "distinct_words": 6506,
+ "particles_share_pct": 39.5,
+ "with_gloss": 6452,
+ "freq_ge2": 4040,
+ "freq_ge3": 3031,
+ "freq_ge5": 2168,
+ "hapax": 2383,
+ "coverage_pct_top_n_plus_particles": {
+  "100": 57.7,
+  "250": 67.4,
+  "500": 76.0,
+  "1000": 84.6,
+  "1500": 89.3,
+  "2000": 92.3,
+  "3000": 95.8,
+  "4000": 97.7,
+  "5000": 98.7
+ }
+}

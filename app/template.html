@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tibetan:wght@400;600&display=swap" rel="stylesheet">
+<title>Kunzang Lamé Shelung · Study companion</title>
+<style>
+  :root { --bg:#fbf8f1; --ink:#2a2622; --muted:#7c7368; --line:#e5ddcc; --accent:#9c3b26; --soft:#f2eadb; --card:#fff; --ok:#3f7a4a; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1b1916; --ink:#ece6dc; --muted:#a59c90; --line:#3a352e; --accent:#e08a6c; --soft:#2a2622; --card:#23201c; --ok:#7fbf8a; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { padding:18px 20px 0; max-width:900px; margin:auto; }
+  h1 { font-size:20px; margin:0; font-weight:600; }
+  h1 .tib { font-size:26px; margin-right:8px; }
+  nav { display:flex; gap:4px; margin-top:14px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  nav button { border:0; background:none; padding:8px 12px; font:inherit; color:var(--muted); cursor:pointer; border-bottom:2px solid transparent; }
+  nav button.on { color:var(--ink); border-bottom-color:var(--accent); }
+  main { max-width:900px; margin:auto; padding:16px 20px 80px; }
+  .tib { font-family:"Noto Serif Tibetan","Jomolhari","Monlam Uni OuChan2","Microsoft Himalaya","Kailasa",serif; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin:14px 0; }
+  .card h2 { font-size:15px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin:0 0 8px; font-weight:600; }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .daynav button, .btn { font:inherit; border:1px solid var(--line); background:var(--soft); color:var(--ink); border-radius:8px; padding:6px 12px; cursor:pointer; }
+  .btn.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .big { font-size:26px; font-weight:600; }
+  .muted { color:var(--muted); }
+  .steps { margin:0; padding-left:20px; } .steps li { margin:6px 0; }
+  .words { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:6px 18px; }
+  .w { display:flex; gap:10px; align-items:baseline; padding:4px 0; border-bottom:1px dashed var(--line); }
+  .w .tib { font-size:22px; white-space:nowrap; }
+  .w .g { font-size:13px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+  .text { font-size:27px; line-height:2.05; }
+  .text span[data-i] { cursor:pointer; border-radius:4px; }
+  .text span[data-i]:hover { background:var(--soft); }
+  .text span.new { box-shadow: inset 0 -2px 0 var(--accent); }
+  .text span.unk { box-shadow: inset 0 -1px 0 var(--muted); }
+  .text span.sel { background:#f3d9a8; color:#000; }
+  .pg { font-size:12px; color:var(--muted); font-family:sans-serif; display:block; margin:14px 0 2px; }
+  #pop { position:fixed; left:50%; bottom:14px; transform:translateX(-50%); width:min(640px,94vw); background:var(--card); border:1px solid var(--line);
+         border-radius:12px; box-shadow:0 8px 30px rgba(0,0,0,.18); padding:12px 16px; display:none; z-index:10; }
+  #pop .tib { font-size:30px; } #pop .x { float:right; cursor:pointer; border:0; background:none; font-size:20px; color:var(--muted); }
+  .bar { height:8px; background:var(--soft); border-radius:4px; overflow:hidden; } .bar i { display:block; height:100%; background:var(--accent); }
+  table { border-collapse:collapse; width:100%; font-size:14px; } td, th { padding:5px 6px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+  tr.done td { color:var(--muted); } tr.today td { background:var(--soft); font-weight:600; }
+  .pill { display:inline-block; font-size:12px; padding:1px 8px; border-radius:9px; background:var(--soft); color:var(--muted); }
+  .pill.ok { color:var(--ok); }
+  label { font-size:14px; } input, select { font:inherit; padding:4px 6px; border:1px solid var(--line); border-radius:6px; background:var(--card); color:var(--ink); }
+  .gram { border-bottom:1px solid var(--line); padding:10px 0; } .gram .tib { font-size:24px; }
+  .focus { border-left:3px solid var(--accent); padding-left:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="tib">ཀུན་བཟང་བླ་མའི་ཞལ་ལུང་</span> Study companion</h1>
+  <nav id="tabs">
+    <button data-t="today" class="on">Today</button>
+    <button data-t="plan">Full plan</button>
+    <button data-t="grammar">Grammar</button>
+    <button data-t="method">How to study</button>
+    <button data-t="settings">Settings</button>
+  </nav>
+</header>
+<main id="main"></main>
+<div id="pop"></div>
+
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const V = D.vocab;              // id -> [tib, wylie, gloss, freq, first]
+const ORDER = D.order;          // [{k:'g'|'w', id|gi, s:stage}]
+const POS = {};                 // word id -> learning position (1-based)
+ORDER.forEach((c, i) => { if (c.k === 'w') POS[c.id] = i + 1; });
+const LEARNABLE = D.counts.learnable;
+
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('kzlz.' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('kzlz.' + k, JSON.stringify(v)); } catch (e) {} },
+};
+let S = store.get('settings', { start: new Date().toISOString().slice(0, 10), rate: 20, maxPages: 3 });
+let DONE = store.get('done', {});
+
+function sectionFor(p) {
+  let best = null;
+  D.sections.forEach(s => { if (s.start <= p && (!best || s.start > best.start || (s.start === best.start && s.level >= best.level))) best = s; });
+  return best;
+}
+function chapterFor(p) {
+  let best = null;
+  D.sections.forEach(s => { if (s.level <= 1 && s.start <= p && (!best || s.start >= best.start)) best = s; });
+  return best;
+}
+
+// Build the day-by-day schedule from the pace settings.
+function schedule() {
+  const days = []; let page = 0, d = 0; const last = D.last_page;
+  while (page < last || d * S.rate < LEARNABLE) {
+    d++;
+    const from = (d - 1) * S.rate + 1, to = Math.min(d * S.rate, LEARNABLE);
+    const pages = [];
+    // read every page whose words are all introduced by today, up to maxPages;
+    // always read at least one page (assisted reading) so the text is never far away
+    while (page < last && pages.length < S.maxPages && D.page_ready[page + 1] <= to) pages.push(++page);
+    let assisted = false;
+    if (!pages.length && page < last) { pages.push(++page); assisted = true; }
+    days.push({ d, from, to: Math.max(to, from - 1), pages, assisted });
+    if (d > 2000) break;
+  }
+  return days;
+}
+let DAYS = schedule();
+
+function dateOf(d) { const t = new Date(S.start + 'T12:00:00'); t.setDate(t.getDate() + d - 1); return t; }
+function fmt(t) { return t.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }); }
+function todayIndex() {
+  const t0 = new Date(S.start + 'T12:00:00'), now = new Date(); now.setHours(12, 0, 0, 0);
+  const n = Math.round((now - t0) / 864e5) + 1;
+  return Math.min(Math.max(n, 1), DAYS.length);
+}
+let CUR = todayIndex();
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const $ = s => document.querySelector(s);
+
+function wordRow(id) {
+  const w = V[id];
+  return `<div class="w" data-i="${id}"><span class="tib">${esc(w[0])}</span><span class="g">${esc(w[2] || '—')}</span></div>`;
+}
+function grammarRow(gi) {
+  const g = D.grammar[gi];
+  return `<div class="w"><span class="tib">${esc(g.tib.split(' ')[0])}</span><span class="g"><b>${esc(g.name)}</b></span></div>`;
+}
+
+function renderToday() {
+  const day = DAYS[CUR - 1];
+  const done = !!DONE[day.d];
+  const newCards = ORDER.slice(day.from - 1, day.to);
+  const stage = newCards.length ? newCards[0].s : 'review';
+  const stageName = { grammar: 'Grammar foundations', foundation: 'Core vocabulary (top 300 words)', reading: 'Reading vocabulary', rare: '' }[stage] || 'Review only';
+  const sec = day.pages.length ? sectionFor(day.pages[0]) : null;
+  const secIdx = sec ? D.sections.indexOf(sec) : -1;
+  const totalPages = D.last_page, readUpTo = day.pages.length ? day.pages[day.pages.length - 1] : 0;
+  const pct = Math.round(100 * readUpTo / totalPages);
+  let html = `
+  <div class="row daynav" style="justify-content:space-between;margin-top:6px">
+    <button onclick="go(-1)">◀</button>
+    <div style="text-align:center"><div class="big">Day ${day.d} <span class="muted" style="font-size:16px;font-weight:400">of ${DAYS.length}</span></div>
+      <div class="muted">${fmt(dateOf(day.d))}${CUR === todayIndex() ? ' · today' : ''} ${done ? '<span class="pill ok">✓ done</span>' : ''}</div></div>
+    <button onclick="go(1)">▶</button>
+  </div>
+  <div style="margin:12px 0 4px" class="bar"><i style="width:${pct}%"></i></div>
+  <div class="muted" style="font-size:13px">Through page ${readUpTo || '—'} of ${totalPages} (${pct}%) · cards ${Math.min(day.to, LEARNABLE)} of ${LEARNABLE}</div>
+
+  <div class="card"><h2>Today's session (~45–60 min)</h2>
+    <ol class="steps">
+      <li><b>Anki reviews first</b> — clear everything due (≈15–25 min).</li>
+      ${newCards.length ? `<li><b>${newCards.length} new cards</b> in Anki — ${stageName} (cards #${day.from}–${day.to}). Preview them below first.</li>` : '<li>No new cards today — catch up on reviews.</li>'}
+      ${day.pages.length ? `<li><b>Read page${day.pages.length > 1 ? 's' : ''} ${day.pages[0]}${day.pages.length > 1 ? '–' + day.pages[day.pages.length - 1] : ''}</b>${day.assisted ? ' (assisted: you haven’t met every word yet — tap freely)' : ''}: once aloud for the sound, once for meaning — tap any word you don't know.</li>` : ''}
+      <li><b>Copy one sentence</b> you understood into a notebook, with your own translation — then sit with its meaning for a few minutes.</li>
+    </ol>
+    <div class="row" style="margin-top:10px"><button class="btn ${done ? '' : 'primary'}" onclick="toggleDone(${day.d})">${done ? 'Mark as not done' : 'Mark day as done'}</button></div>
+  </div>`;
+  if (sec) html += `<div class="card"><h2>Where you are</h2>
+    <div class="tib" style="font-size:24px">${esc(sec.tib)}</div><div><b>${esc(sec.en)}</b></div>
+    ${D.focus[secIdx] ? `<p class="focus">${esc(D.focus[secIdx])}</p>` : ''}</div>`;
+  if (newCards.length) html += `<div class="card"><h2>New words today</h2><div class="words">${
+    newCards.map(c => c.k === 'g' ? grammarRow(c.gi) : wordRow(c.id)).join('')}</div></div>`;
+  if (day.pages.length) {
+    html += `<div class="card"><h2>Reading · tap a word for its gloss</h2>
+      <div class="muted" style="font-size:13px;margin-bottom:6px"><span style="box-shadow:inset 0 -2px 0 var(--accent)">underlined</span> = introduced today · <span style="box-shadow:inset 0 -1px 0 var(--muted)">thin line</span> = not yet in your deck</div>
+      <div class="text tib">${day.pages.map(p => renderPage(p, day)).join('')}</div></div>`;
+  }
+  $('#main').innerHTML = html;
+}
+
+function renderPage(p, day) {
+  const pg = D.reader[p]; if (!pg) return '';
+  let out = `<span class="pg">p. ${p}</span>`;
+  for (const [s, id] of pg) {
+    if (id < 0) { out += esc(s); continue; }
+    const pos = POS[id];
+    const cls = V[id][5] ? '' : pos && pos >= day.from && pos <= day.to ? 'new' : (!pos || pos > day.to ? 'unk' : '');
+    out += `<span data-i="${id}" class="${cls}">${esc(s)}</span>`;
+  }
+  return out;
+}
+
+function renderPlan() {
+  let rows = '', lastCh = null;
+  DAYS.forEach(day => {
+    const p0 = day.pages[0], p1 = day.pages[day.pages.length - 1];
+    const ch = p0 ? chapterFor(p0) : null;
+    if (ch && ch !== lastCh) { rows += `<tr><td colspan="4" style="padding-top:14px"><b>${esc(ch.en)}</b> <span class="tib">${esc(ch.tib)}</span></td></tr>`; lastCh = ch; }
+    const cls = (DONE[day.d] ? 'done' : '') + (day.d === todayIndex() ? ' today' : '');
+    const first = ORDER[day.from - 1];
+    rows += `<tr class="${cls}" style="cursor:pointer" onclick="CUR=${day.d};tab('today')">
+      <td>${DONE[day.d] ? '✓ ' : ''}Day ${day.d}</td><td>${fmt(dateOf(day.d))}</td>
+      <td>${p0 ? 'pp. ' + p0 + (p1 !== p0 ? '–' + p1 : '') : '—'}${day.assisted ? ' <span class="pill">assisted</span>' : ''}</td>
+      <td>${day.to >= day.from ? (day.to - day.from + 1) + ' new' + (first ? ' · ' + first.s : '') : 'review'}</td></tr>`;
+  });
+  $('#main').innerHTML = `<div class="card"><h2>The whole book at ${S.rate} new cards/day</h2>
+    <p>${DAYS.length} days · ${D.counts.grammar} grammar cards → ${D.counts.foundation} core words → ${D.counts.reading} words in reading order.
+    ${D.counts.rare} words that occur only once are in the deck but suspended — they're glossed here in the reader instead.</p>
+    <p class="muted">Click a day to open it. Change the pace under Settings.</p></div>
+    <table><tr><th>Day</th><th>Date</th><th>Read</th><th>Anki</th></tr>${rows}</table>`;
+}
+
+function renderGrammar() {
+  $('#main').innerHTML = `<div class="card"><h2>Particles & function words</h2>
+    <p>These ${D.grammar.length} items make up about ${D.stats.particles_share_pct}% of the words in the text. They're the first cards in your deck.</p>
+    ${D.grammar.map(g => `<div class="gram"><div class="tib">${esc(g.tib.split(' ').join(' · '))}</div>
+      <b>${esc(g.name)}</b> <span class="muted">· ≈${g.freq}× in the text</span><div>${esc(g.expl)}</div>
+      <div class="tib" style="font-size:20px;margin-top:4px">${esc(g.ex)}</div></div>`).join('')}</div>`;
+}
+
+function renderMethod() {
+  const st = D.stats, c = st.coverage_pct_top_n_plus_particles;
+  $('#main').innerHTML = `
+  <div class="card"><h2>The numbers behind the plan</h2>
+    <p>The text has <b>${st.tokens.toLocaleString()}</b> words in total, but only <b>${st.distinct_words.toLocaleString()}</b> distinct ones. Particles alone are ${st.particles_share_pct}% of everything you read.
+    With the particles plus the 250 most frequent words you already recognise ${c['250']}% of the running text; with the top 500, ${c['500']}%; top 1,000, ${c['1000']}%; top 2,000, ${c['2000']}%.
+    That's why the deck starts with grammar and the 300 most common words, then follows the book.</p></div>
+  <div class="card"><h2>A daily session</h2><ol class="steps">
+    <li><b>Anki reviews</b> — never skip these; they are what makes spaced repetition work. If you miss days, do reviews only (no new cards) until you're caught up.</li>
+    <li><b>New cards</b> — say each word aloud. Read the example sentence on the back: it's a real line from the book.</li>
+    <li><b>Read</b> today's pages twice: first aloud for rhythm, then for meaning. Tap a word only after you've tried to guess it.</li>
+    <li><b>One sentence</b> — copy it, translate it, contemplate it. This book is a manual for contemplation, not just a text to decode.</li></ol></div>
+  <div class="card"><h2>Setting up Anki</h2><ol class="steps">
+    <li>Install <b>Anki</b> (desktop, free) and <b>AnkiMobile</b> (iOS) or <b>AnkiDroid</b> (Android); sync via a free AnkiWeb account.</li>
+    <li>Install a Tibetan font if Tibetan shows as boxes — <i>Jomolhari</i> or <i>Noto Serif Tibetan</i>.</li>
+    <li><a href="Kunzang_Lamai_Shelung_vocab.apkg" download><b>Download the Anki deck (.apkg)</b></a>, then in Anki: File → Import it. Deck options → <b>New cards/day = ${S.rate}</b> (same as this plan), Maximum reviews/day = 9999, and set <b>New card insertion order: Sequential</b> / gather order <b>Deck</b> so cards come in book order.</li>
+    <li>Optional: enable FSRS in deck options (Anki 23.10+) for better scheduling.</li>
+    <li>The rare words are suspended. To learn a chapter's rare words too, Browse → search <code>tag:KZ::p065* is:suspended</code> → select all → Toggle Suspend.</li></ol></div>
+  <div class="card"><h2>Tips</h2><ul class="steps">
+    <li>Fall behind? Lower the pace in Settings — the whole plan re-flows and Anki's order still matches.</li>
+    <li>Fail a card 3+ times? Look it up in the reader on its example page; meeting it in context usually fixes it.</li>
+    <li>Keep an English translation (Padmakara's <i>The Words of My Perfect Teacher</i>) nearby to check, but only <i>after</i> you've tried the Tibetan.</li>
+    <li>Every chapter ends with a practice section — doing the practice is the best memory aid there is.</li></ul></div>`;
+}
+
+function renderSettings() {
+  $('#main').innerHTML = `<div class="card"><h2>Pace</h2>
+    <p><label>Start date <input type="date" id="s_start" value="${S.start}"></label></p>
+    <p><label>New cards / day <select id="s_rate">${[10, 15, 20, 25, 30, 40].map(n => `<option ${n == S.rate ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+       <span class="muted">— keep this the same as Anki's “New cards/day”.</span></p>
+    <p><label>Max pages / day <select id="s_max">${[1, 2, 3, 4, 5, 6].map(n => `<option ${n == S.maxPages ? 'selected' : ''}>${n}</option>`).join('')}</select></label></p>
+    <p class="muted">Rough load: 10/day ≈ 20 min/day · 20/day ≈ 40 min · 30/day ≈ 60 min (reviews + new + reading).</p>
+    <button class="btn primary" onclick="saveSettings()">Save & rebuild plan</button>
+    <p class="muted" style="font-size:13px">Settings and “done” marks are saved in this browser only (per device).</p></div>
+    <div class="card"><h2>Anki deck</h2><a class="btn" href="Kunzang_Lamai_Shelung_vocab.apkg" download>Download .apkg</a></div>
+    <div class="card"><h2>Progress</h2><p>${Object.keys(DONE).length} days marked done.</p>
+    <button class="btn" onclick="if(confirm('Clear all “done” marks?')){DONE={};store.set('done',DONE);tab('settings')}">Reset progress</button></div>`;
+}
+
+function saveSettings() {
+  S = { start: $('#s_start').value || S.start, rate: +$('#s_rate').value, maxPages: +$('#s_max').value };
+  store.set('settings', S); DAYS = schedule(); CUR = todayIndex(); tab('today');
+}
+function toggleDone(d) { if (DONE[d]) delete DONE[d]; else DONE[d] = 1; store.set('done', DONE); renderToday(); }
+function go(n) { CUR = Math.min(Math.max(CUR + n, 1), DAYS.length); renderToday(); window.scrollTo(0, 0); }
+
+let TAB = 'today';
+function tab(t) {
+  TAB = t; document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  ({ today: renderToday, plan: renderPlan, grammar: renderGrammar, method: renderMethod, settings: renderSettings })[t]();
+  hidePop();
+}
+document.getElementById('tabs').addEventListener('click', e => { if (e.target.dataset.t) tab(e.target.dataset.t); });
+
+// word popup
+function hidePop() { $('#pop').style.display = 'none'; document.querySelectorAll('.sel').forEach(x => x.classList.remove('sel')); }
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-i]');
+  if (!el) { if (!e.target.closest('#pop')) hidePop(); return; }
+  hidePop(); el.classList.add('sel');
+  const id = +el.dataset.i, w = V[id], pos = POS[id];
+  const status = w[5] ? 'grammar word — see the Grammar tab' : !pos ? 'rare word (not in your active deck)' : pos <= DAYS[CUR - 1].to ? `in your deck (card #${pos})` : `coming up (card #${pos})`;
+  $('#pop').innerHTML = `<button class="x" onclick="hidePop()">×</button><span class="tib">${esc(w[0])}</span>
+    <span class="muted" style="margin-left:8px"><i>${esc(w[1])}</i></span><div style="margin:6px 0">${esc(w[2] || 'no dictionary entry')}</div>
+    <div class="muted" style="font-size:13px">${w[3]}× in the text · first on p. ${w[4]} · ${status}</div>`;
+  $('#pop').style.display = 'block';
+});
+document.addEventListener('keydown', e => { if (TAB === 'today' && e.key === 'ArrowRight') go(1); if (TAB === 'today' && e.key === 'ArrowLeft') go(-1); if (e.key === 'Escape') hidePop(); });
+
+tab('today');
+</script>
+</body>
+</html>
