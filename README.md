@@ -3,7 +3,7 @@
 A study system for reading Patrul Rinpoche's *Kunzang Lamé Shelung* (*The Words of My Perfect Teacher*)
 in Tibetan, built from the Sera Jey 2023 edition (434 printed pages).
 
-**Live page:** https://mladgorchev.github.io/textstudyapp/
+**Live page:** served from `docs/` (Vercel config in `vercel.json`: no build step, output directory `docs`).
 
 ## What you get (`docs/`, served by GitHub Pages)
 
