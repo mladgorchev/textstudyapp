@@ -9,7 +9,7 @@ in Tibetan, built from the Sera Jey 2023 edition (434 printed pages).
 
 | File | What it is |
 |---|---|
-| `Kunzang_Lamai_Shelung_vocab.apkg` | Anki deck: 6,289 cards, ordered so new cards follow the book |
+| `Kunzang_Lamai_Shelung_vocab.apkg` | Anki deck: 6,256 vocabulary cards, ordered so new cards follow the book |
 | `index.html` | Study companion: daily plan, glossed reader (tap any word), grammar notes |
 
 ## The method
@@ -18,12 +18,13 @@ The text has 106,000 words but only 6,500 different ones, and particles are ~39%
 
 | Stage | Cards | Why |
 |---|---|---|
-| 1 · Grammar | 33 | particles & function words, hand-written explanations |
-| 2 · Foundation | 300 | the most frequent words in the whole book → ~70% of the text |
-| 3 · Reading | 3,657 | every other word that occurs 2+ times, **in order of first appearance** |
-| 4 · Rare | 2,299 | words that occur once: in the deck but **suspended**, glossed in the reader |
+| 1 · Foundation | 300 | the most frequent words in the whole book → ~70% of the text (with particles) |
+| 2 · Reading | 3,657 | every other word that occurs 2+ times, **in order of first appearance** |
+| 3 · Rare | 2,299 | words that occur once: in the deck but **suspended**, glossed in the reader |
 
-Daily session (~45 min at 20 new cards/day, 248 days for the whole book):
+Vocabulary only: particles and function words get no cards (there is a short reference in the page's Grammar tab).
+
+Daily session (~45 min at 20 new cards/day, 246 days for the whole book):
 1. Anki reviews · 2. today's new cards · 3. read today's pages in `study.html` · 4. copy & contemplate one sentence.
 
 ### Anki setup
@@ -47,7 +48,7 @@ Pipeline: `extract.py` (PDF → clean text; repairs doubled vowel signs, strips 
 → `build_vocab.py` (botok segmentation, frequencies, examples, glosses)
 → `build_plan.py` (learning order, page readiness) → `build_anki.py` → `build_app.py`.
 
-Hand-edited files: `scripts/grammar.py` (grammar cards), `scripts/overrides.py` (checked glosses for
+Hand-edited files: `scripts/grammar.py` (grammar reference in the page), `scripts/overrides.py` (checked glosses for
 common words), `scripts/focus.py` (study focus per section), `scripts/sections.py` (outline).
 
 ## Caveats

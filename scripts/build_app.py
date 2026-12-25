@@ -20,13 +20,8 @@ def main():
     V = [None] * (max(v["id"] for v in vocab) + 1)
     for v in vocab:
         V[v["id"]] = [v["tib"], v["wylie"], v["gloss"], v["freq"], v["first"], 1 if v["particle"] else 0]
-    grammar, order = [], []
-    for c in plan["order"]:
-        if c["kind"] == "grammar":
-            order.append({"k": "g", "gi": len(grammar), "s": "grammar"})
-            grammar.append({k: c[k] for k in ("tib", "name", "expl", "ex", "freq")})
-        else:
-            order.append({"k": "w", "id": c["id"], "s": c["stage"]})
+    grammar = [{k: g[k] for k in ("tib", "name", "expl", "ex", "freq")} for g in plan["grammar"]]
+    order = [{"k": "w", "id": c["id"], "s": c["stage"]} for c in plan["order"]]
     data = {
         "vocab": V, "order": order, "grammar": grammar, "counts": plan["counts"],
         "page_ready": {int(k): v for k, v in plan["page_ready"].items()},

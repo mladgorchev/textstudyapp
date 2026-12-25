@@ -24,7 +24,7 @@ MODEL_ID = 1735600001
 DECK_ID = 1735600002
 
 CSS = """@import url("https://fonts.googleapis.com/css2?family=Noto+Serif+Tibetan&display=swap");
-.card { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 18px;
+.card { font-family: -apple-system, "Segoe UI", Roboto, sans-serif, "Noto Serif Tibetan"; font-size: 18px;
         text-align: center; color: #222; background: #fbf8f1; line-height: 1.5; }
 .nightMode .card, .night_mode .card { color: #eee; background: #1e1e1e; }
 .tib { font-family: "Noto Serif Tibetan", "Jomolhari", "Monlam Uni OuChan2", "Microsoft Himalaya", "Kailasa", serif;
@@ -100,18 +100,6 @@ def main():
 
     deck = genanki.Deck(DECK_ID, "ཀུན་བཟང་བླ་མའི་ཞལ་ལུང་ · Words of My Perfect Teacher")
     for c in plan["order"]:
-        if c["kind"] == "grammar":
-            note = Note(
-                model=MODEL, due=c["pos"],
-                fields=[f"grammar:{c['key']}", c["tib"].replace(" ", " · "), "",
-                        f"<b>{html.escape(c['name'])}</b><br><span style='font-size:17px'>{html.escape(c['expl'])}</span>",
-                        html.escape(c["ex"]), f"Grammar · appears ≈{c['freq']}× in the text",
-                        "", "Grammar", "particle / function word", str(c["freq"])],
-                tags=["KZ::00-grammar", "stage::1-grammar"],
-            )
-            note.fields[1] = f"<span class='tib small' style='font-size:40px'>{note.fields[1]}</span>"
-            deck.add_note(note)
-            continue
         v = vocab[c["id"]]
         ex = html.escape(v["ex"])
         if ex and v["tib"].rstrip("་") in ex:

@@ -1,10 +1,10 @@
 """Step 3: order every card for study and work out when each page becomes readable.
 
-Learning order (= the order Anki introduces new cards):
-  1. Grammar      — particles & function words (hand-written notes, scripts/grammar.py)
-  2. Foundation   — the 300 most frequent content words of the whole book
-  3. Reading      — every other word that occurs 2+ times, in order of first appearance
-  4. Rare         — words that occur only once (suspended in Anki; glossed in the reader)
+Learning order (= the order Anki introduces new cards). Vocabulary only: particles and
+function words (scripts/grammar.py) get no cards; they stay as a reference in the page.
+  1. Foundation   — the 300 most frequent content words of the whole book
+  2. Reading      — every other word that occurs 2+ times, in order of first appearance
+  3. Rare         — words that occur only once (suspended in Anki; glossed in the reader)
 
 Output: data/plan.json
 """
@@ -50,8 +50,6 @@ def main():
                   key=lambda v: (v["first"], v["id"]))
 
     order = []
-    for g in grammar_cards:
-        order.append({**g, "stage": "grammar"})
     for stage, lst in (("foundation", foundation), ("reading", reading), ("rare", rare)):
         for v in lst:
             order.append({"kind": "word", "id": v["id"], "stage": stage})
@@ -60,10 +58,10 @@ def main():
 
     # page p is "ready" once every non-rare word first seen on pages <= p is introduced
     pos_of = {c["id"]: c["pos"] for c in order if c["kind"] == "word" and c["stage"] != "rare"}
-    learnable = len(grammar_cards) + len(foundation) + len(reading)
+    learnable = len(foundation) + len(reading)
     pages = sorted({v["first"] for v in vocab})
     last_page = max(pages)
-    ready, run = {}, len(grammar_cards) + len(foundation)
+    ready, run = {}, len(foundation)
     first_by_page = {}
     for v in vocab:
         if v["id"] in pos_of:
@@ -73,7 +71,8 @@ def main():
         ready[p] = run
 
     plan = {
-        "counts": {"grammar": len(grammar_cards), "foundation": len(foundation),
+        "grammar": grammar_cards,
+        "counts": {"foundation": len(foundation),
                    "reading": len(reading), "rare": len(rare), "learnable": learnable},
         "order": order,
         "page_ready": ready,

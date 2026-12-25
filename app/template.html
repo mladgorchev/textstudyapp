@@ -10,7 +10,7 @@
   :root { --bg:#fbf8f1; --ink:#2a2622; --muted:#7c7368; --line:#e5ddcc; --accent:#9c3b26; --soft:#f2eadb; --card:#fff; --ok:#3f7a4a; }
   @media (prefers-color-scheme: dark) { :root { --bg:#1b1916; --ink:#ece6dc; --muted:#a59c90; --line:#3a352e; --accent:#e08a6c; --soft:#2a2622; --card:#23201c; --ok:#7fbf8a; } }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 -apple-system, "Segoe UI", Roboto, sans-serif, "Noto Serif Tibetan"; }
   header { padding:18px 20px 0; max-width:900px; margin:auto; }
   h1 { font-size:20px; margin:0; font-weight:600; }
   h1 .tib { font-size:26px; margin-right:8px; }
@@ -137,7 +137,7 @@ function renderToday() {
   const done = !!DONE[day.d];
   const newCards = ORDER.slice(day.from - 1, day.to);
   const stage = newCards.length ? newCards[0].s : 'review';
-  const stageName = { grammar: 'Grammar foundations', foundation: 'Core vocabulary (top 300 words)', reading: 'Reading vocabulary', rare: '' }[stage] || 'Review only';
+  const stageName = { foundation: 'Core vocabulary (top 300 words)', reading: 'Reading vocabulary', rare: '' }[stage] || 'Review only';
   const sec = day.pages.length ? sectionFor(day.pages[0]) : null;
   const secIdx = sec ? D.sections.indexOf(sec) : -1;
   const totalPages = D.last_page, readUpTo = day.pages.length ? day.pages[day.pages.length - 1] : 0;
@@ -200,7 +200,7 @@ function renderPlan() {
       <td>${day.to >= day.from ? (day.to - day.from + 1) + ' new' + (first ? ' · ' + first.s : '') : 'review'}</td></tr>`;
   });
   $('#main').innerHTML = `<div class="card"><h2>The whole book at ${S.rate} new cards/day</h2>
-    <p>${DAYS.length} days · ${D.counts.grammar} grammar cards → ${D.counts.foundation} core words → ${D.counts.reading} words in reading order.
+    <p>${DAYS.length} days · ${D.counts.foundation} core words → ${D.counts.reading} words in reading order.
     ${D.counts.rare} words that occur only once are in the deck but suspended — they're glossed here in the reader instead.</p>
     <p class="muted">Click a day to open it. Change the pace under Settings.</p></div>
     <table><tr><th>Day</th><th>Date</th><th>Read</th><th>Anki</th></tr>${rows}</table>`;
@@ -208,7 +208,7 @@ function renderPlan() {
 
 function renderGrammar() {
   $('#main').innerHTML = `<div class="card"><h2>Particles & function words</h2>
-    <p>These ${D.grammar.length} items make up about ${D.stats.particles_share_pct}% of the words in the text. They're the first cards in your deck.</p>
+    <p>A quick reference: these ${D.grammar.length} items make up about ${D.stats.particles_share_pct}% of the words in the text. They are not in the Anki deck.</p>
     ${D.grammar.map(g => `<div class="gram"><div class="tib">${esc(g.tib.split(' ').join(' · '))}</div>
       <b>${esc(g.name)}</b> <span class="muted">· ≈${g.freq}× in the text</span><div>${esc(g.expl)}</div>
       <div class="tib" style="font-size:20px;margin-top:4px">${esc(g.ex)}</div></div>`).join('')}</div>`;
@@ -220,7 +220,7 @@ function renderMethod() {
   <div class="card"><h2>The numbers behind the plan</h2>
     <p>The text has <b>${st.tokens.toLocaleString()}</b> words in total, but only <b>${st.distinct_words.toLocaleString()}</b> distinct ones. Particles alone are ${st.particles_share_pct}% of everything you read.
     With the particles plus the 250 most frequent words you already recognise ${c['250']}% of the running text; with the top 500, ${c['500']}%; top 1,000, ${c['1000']}%; top 2,000, ${c['2000']}%.
-    That's why the deck starts with grammar and the 300 most common words, then follows the book.</p></div>
+    That's why the deck starts with the 300 most common words, then follows the book.</p></div>
   <div class="card"><h2>A daily session</h2><ol class="steps">
     <li><b>Anki reviews</b> — never skip these; they are what makes spaced repetition work. If you miss days, do reviews only (no new cards) until you're caught up.</li>
     <li><b>New cards</b> — say each word aloud. Read the example sentence on the back: it's a real line from the book.</li>
